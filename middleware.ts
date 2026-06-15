@@ -23,7 +23,10 @@ export async function middleware(request: NextRequest) {
 
   const { data: { user } } = await supabase.auth.getUser()
 
-  if (!user && request.nextUrl.pathname.startsWith('/profile')) {
+  const { pathname } = request.nextUrl
+  const protectedPaths = ['/profile', '/checkin', '/places']
+
+  if (!user && protectedPaths.some((p) => pathname.startsWith(p))) {
     return NextResponse.redirect(new URL('/login', request.url))
   }
 
@@ -31,5 +34,5 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/profile/:path*'],
+  matcher: ['/profile/:path*', '/checkin/:path*', '/places/:path*'],
 }

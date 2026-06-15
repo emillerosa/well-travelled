@@ -1,6 +1,6 @@
 import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
-import { fonts, colors } from '@/styles/tokens'
+import { fonts, colors, typography, space } from '@/styles/tokens'
 
 async function sendMagicLink(formData: FormData) {
   'use server'
@@ -25,65 +25,116 @@ export default async function LoginPage({
   return (
     <main
       style={{
-        maxWidth: 480,
+        maxWidth: 420,
         margin: '0 auto',
-        padding: '80px 24px',
+        padding: `0 ${space.md}`,
         color: colors.primary,
+        minHeight: '100vh',
+        display: 'flex',
+        flexDirection: 'column',
+        justifyContent: 'center',
       }}
     >
       <h1
         style={{
           fontFamily: fonts.heading,
-          fontSize: '2rem',
+          fontSize: typography.hero,
           fontWeight: 400,
-          marginBottom: 8,
+          margin: `0 0 ${space.sm}`,
+          lineHeight: 1.05,
+          letterSpacing: '-0.01em',
         }}
       >
-        Well Travelled
+        Well<br />Travelled.
       </h1>
-      <p style={{ fontFamily: fonts.ui, marginBottom: 48, opacity: 0.6 }}>
-        Track the places you have been.
+
+      <p
+        style={{
+          fontFamily: fonts.ui,
+          fontSize: typography.body,
+          margin: `0 0 ${space.lg}`,
+          opacity: 0.42,
+          lineHeight: 1.55,
+        }}
+      >
+        A quiet log of where you have been.
       </p>
 
       {sent ? (
-        <p style={{ fontFamily: fonts.ui }}>
-          Check your email for a magic link.
-        </p>
+        <div>
+          <p
+            style={{
+              fontFamily: fonts.ui,
+              fontSize: typography.body,
+              lineHeight: 1.6,
+              margin: `0 0 ${space.xs}`,
+            }}
+          >
+            Check your inbox.
+          </p>
+          <p
+            style={{
+              fontFamily: fonts.ui,
+              fontSize: typography.caption,
+              opacity: 0.42,
+              margin: 0,
+            }}
+          >
+            We sent a magic link to your email.
+          </p>
+        </div>
       ) : (
-        <form action={sendMagicLink} style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-          <label style={{ fontFamily: fonts.ui, fontSize: '0.875rem', display: 'flex', flexDirection: 'column', gap: 6 }}>
-            Email
+        <form action={sendMagicLink} style={{ display: 'flex', flexDirection: 'column', gap: space.md }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+            <label
+              htmlFor="email"
+              style={{
+                fontFamily: fonts.ui,
+                fontSize: typography.meta,
+                textTransform: 'uppercase',
+                letterSpacing: '0.1em',
+                opacity: 0.42,
+              }}
+            >
+              Your email
+            </label>
             <input
+              id="email"
               type="email"
               name="email"
               required
               placeholder="you@example.com"
               style={{
                 fontFamily: fonts.ui,
-                fontSize: '1rem',
-                padding: '10px 12px',
-                border: `1px solid ${colors.primary}`,
-                borderRadius: 4,
-                outline: 'none',
+                fontSize: '20px',
                 color: colors.primary,
+                backgroundColor: 'transparent',
+                border: 'none',
+                borderBottom: `1px solid ${colors.gray}`,
+                borderRadius: 0,
+                padding: '10px 0',
+                width: '100%',
               }}
             />
-          </label>
+          </div>
+
           <button
             type="submit"
             style={{
               fontFamily: fonts.ui,
-              fontSize: '0.875rem',
-              padding: '10px 16px',
+              fontSize: typography.caption,
+              letterSpacing: '0.04em',
+              padding: '12px 24px',
               backgroundColor: colors.primary,
               color: '#ffffff',
               border: 'none',
               borderRadius: 4,
               cursor: 'pointer',
               alignSelf: 'flex-start',
+              marginTop: space.xs,
             }}
           >
-            Send magic link
+            Continue →
           </button>
         </form>
       )}

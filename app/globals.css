@@ -3,3 +3,20 @@
 :root {
   --color-primary: #1A1A2E;
 }
+
+* {
+  box-sizing: border-box;
+}
+
+input::placeholder {
+  color: #1A1A2E;
+  opacity: 0.22;
+}
+
+input:focus {
+  outline: none;
+}
+
+a {
+  color: inherit;
+}

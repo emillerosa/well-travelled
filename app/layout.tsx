@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { Inter, Libre_Caslon_Text } from 'next/font/google'
 import './globals.css'
+import { Nav } from '@/components/Nav'
 import { fonts, colors } from '@/styles/tokens'
 
 const inter = Inter({
@@ -26,11 +27,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         style={{
           fontFamily: fonts.ui,
           color: colors.primary,
-          backgroundColor: '#ffffff',
+          backgroundColor: colors.background,
           minHeight: '100vh',
           margin: 0,
         }}
       >
+        <Nav />
         {children}
       </body>
     </html>
