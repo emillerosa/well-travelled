@@ -22,7 +22,7 @@ export function CheckInList({ checkIns }: { checkIns: CheckIn[] }) {
         <li
           key={c.id}
           style={{
-            borderBottom: `1px solid rgba(26,26,46,0.1)`,
+            borderBottom: `1px solid color-mix(in srgb, ${colors.primary} 10%, transparent)`,
             paddingBottom: 16,
           }}
         >
