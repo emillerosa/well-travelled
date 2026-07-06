@@ -45,13 +45,13 @@ const DEFAULT_TRIPS: Trip[] = [
 
 const S: Record<string, React.CSSProperties> = {
   sans:  { fontFamily: 'var(--font-inter), system-ui, sans-serif' },
-  serif: { fontFamily: 'var(--font-playfair), Georgia, serif' },
+  serif: { fontFamily: 'var(--font-caslon), Georgia, serif' },
   label: { fontSize: 10, letterSpacing: '0.1em', textTransform: 'uppercase' as const, color: 'var(--text-tertiary)', fontFamily: 'var(--font-inter), system-ui, sans-serif' },
 }
 
 const inputStyle: React.CSSProperties = {
   backgroundColor: 'var(--surface)',
-  border: 'none', borderRadius: 12, width: '100%',
+  border: 'none', borderRadius: 8, width: '100%',
   padding: '13px 16px', fontSize: 15, color: 'var(--text-primary)',
   fontFamily: 'var(--font-inter), system-ui, sans-serif', outline: 'none',
 }
@@ -136,7 +136,7 @@ export function TripsView({ checkIns }: { checkIns: CheckIn[] }) {
         {/* Upcoming / Past switcher */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
           <p style={{ ...S.label, margin: 0 }}>{tab === 'upcoming' ? 'Upcoming Trips' : 'Past Trips'}</p>
-          <div style={{ display: 'flex', backgroundColor: 'var(--pill)', borderRadius: 999, padding: 2 }}>
+          <div style={{ display: 'flex', backgroundColor: 'var(--pill)', borderRadius: 8, padding: 2 }}>
             {(['upcoming', 'past'] as const).map(t => {
               const active = tab === t
               return (
@@ -145,7 +145,7 @@ export function TripsView({ checkIns }: { checkIns: CheckIn[] }) {
                   onClick={() => setTab(t)}
                   style={{
                     ...S.sans, fontSize: 12, fontWeight: active ? 600 : 400,
-                    padding: '4px 12px', borderRadius: 999, border: 'none', cursor: 'pointer',
+                    padding: '4px 12px', borderRadius: 6, border: 'none', cursor: 'pointer',
                     backgroundColor: active ? 'var(--background)' : 'transparent',
                     color: active ? 'var(--text-primary)' : 'var(--text-secondary)',
                     boxShadow: active ? '0 1px 3px rgba(0,0,0,0.1)' : 'none',
@@ -168,7 +168,7 @@ export function TripsView({ checkIns }: { checkIns: CheckIn[] }) {
               key={trip.id}
               onClick={() => setOpenTrip(trip)}
               style={{
-                backgroundColor: 'var(--surface)', borderRadius: 16, padding: '16px 20px',
+                backgroundColor: 'var(--surface)', borderRadius: 12, padding: '16px 20px',
                 display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start',
                 border: 'none', cursor: 'pointer', textAlign: 'left', width: '100%',
               }}
@@ -197,7 +197,7 @@ export function TripsView({ checkIns }: { checkIns: CheckIn[] }) {
         {checkIns.length > 0 && (
           <>
             <p style={{ ...S.label, marginBottom: 12 }}>Past Places</p>
-            <div style={{ backgroundColor: 'var(--surface)', borderRadius: 16, overflow: 'hidden', marginBottom: 32 }}>
+            <div style={{ backgroundColor: 'var(--surface)', borderRadius: 12, overflow: 'hidden', marginBottom: 32 }}>
               {checkIns.map((c, i) => (
                 <div
                   key={c.id}
@@ -285,7 +285,7 @@ export function TripsView({ checkIns }: { checkIns: CheckIn[] }) {
           <div
             onClick={e => e.stopPropagation()}
             style={{
-              backgroundColor: 'var(--background)', borderRadius: 24,
+              backgroundColor: 'var(--background)', borderRadius: 16,
               width: '100%', maxWidth: 340, padding: '32px 24px 24px', textAlign: 'center',
               boxShadow: '0 12px 48px rgba(0,0,0,0.3)', animation: 'wt-fade-in 200ms ease both',
             }}
@@ -373,7 +373,7 @@ function TripDetail({ trip, onClose, onUpdate, onSticker, onWidget }: {
         onClick={e => e.stopPropagation()}
         style={{
           backgroundColor: 'var(--background)',
-          borderRadius: '24px 24px 0 0',
+          borderRadius: '16px 16px 0 0',
           width: '100%', maxWidth: 520,
           maxHeight: '88svh', overflowY: 'auto',
           padding: '24px 20px 32px',
@@ -402,7 +402,7 @@ function TripDetail({ trip, onClose, onUpdate, onSticker, onWidget }: {
           <p style={{ ...S.label, margin: 0 }}>Flight</p>
           {editBtn(editFlight, () => { setDraft(trip); setEditFlight(true) }, saveFlight)}
         </div>
-        <div style={{ backgroundColor: 'var(--surface)', borderRadius: 16, padding: '16px 20px', marginBottom: 20 }}>
+        <div style={{ backgroundColor: 'var(--surface)', borderRadius: 12, padding: '16px 20px', marginBottom: 20 }}>
           {editFlight ? (
             <>
               {miniInput(draft.flight.number, v => setDraft({ ...draft, flight: { ...draft.flight, number: v } }), 'Flight number')}
@@ -446,7 +446,7 @@ function TripDetail({ trip, onClose, onUpdate, onSticker, onWidget }: {
           <p style={{ ...S.label, margin: 0 }}>Stay</p>
           {editBtn(editStay, () => { setDraft(trip); setEditStay(true) }, saveStay)}
         </div>
-        <div style={{ backgroundColor: 'var(--surface)', borderRadius: 16, padding: '16px 20px', marginBottom: 20 }}>
+        <div style={{ backgroundColor: 'var(--surface)', borderRadius: 12, padding: '16px 20px', marginBottom: 20 }}>
           {editStay ? (
             <>
               {miniInput(draft.booking.hotel, v => setDraft({ ...draft, booking: { ...draft.booking, hotel: v } }), 'Hotel / stay')}
@@ -556,7 +556,7 @@ function AddTripModal({ onClose, onAdd }: { onClose: () => void; onAdd: (t: Trip
     <button
       onClick={onClick}
       style={{
-        backgroundColor: 'var(--surface)', borderRadius: 16, padding: '18px 20px',
+        backgroundColor: 'var(--surface)', borderRadius: 12, padding: '18px 20px',
         display: 'flex', alignItems: 'center', gap: 14,
         border: 'none', cursor: 'pointer', textAlign: 'left', width: '100%',
       }}
@@ -583,7 +583,7 @@ function AddTripModal({ onClose, onAdd }: { onClose: () => void; onAdd: (t: Trip
         onClick={e => e.stopPropagation()}
         style={{
           backgroundColor: 'var(--background)',
-          borderRadius: '24px 24px 0 0',
+          borderRadius: '16px 16px 0 0',
           width: '100%', maxWidth: 520,
           maxHeight: '88svh', overflowY: 'auto',
           padding: '24px 20px 32px',
@@ -630,7 +630,7 @@ function AddTripModal({ onClose, onAdd }: { onClose: () => void; onAdd: (t: Trip
             {found && (
               <div style={{ textAlign: 'left' }}>
                 <p style={{ ...S.label, marginBottom: 10 }}>Found in your inbox</p>
-                <div style={{ backgroundColor: 'var(--surface)', borderRadius: 16, padding: '16px 20px', marginBottom: 14 }}>
+                <div style={{ backgroundColor: 'var(--surface)', borderRadius: 12, padding: '16px 20px', marginBottom: 14 }}>
                   <p style={{ ...S.serif, fontSize: 22, margin: '0 0 4px', color: 'var(--text-primary)' }}>{EMAIL_TRIP.city}</p>
                   <p style={{ ...S.sans, fontSize: 13, color: 'var(--text-secondary)', margin: '0 0 8px' }}>
                     {formatTripDate(EMAIL_TRIP.from)} – {formatTripDate(EMAIL_TRIP.to)} · {EMAIL_TRIP.country}

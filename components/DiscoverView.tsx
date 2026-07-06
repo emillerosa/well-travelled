@@ -5,7 +5,7 @@ import { X, Users, Lightbulb, MapPin, CalendarDays, TrainFront, PartyPopper, Che
 
 const S: Record<string, React.CSSProperties> = {
   sans:  { fontFamily: 'var(--font-inter), system-ui, sans-serif' },
-  serif: { fontFamily: 'var(--font-playfair), Georgia, serif' },
+  serif: { fontFamily: 'var(--font-caslon), Georgia, serif' },
   label: { fontSize: 10, letterSpacing: '0.1em', textTransform: 'uppercase' as const, color: 'var(--text-tertiary)', fontFamily: 'var(--font-inter), system-ui, sans-serif' },
 }
 
@@ -132,7 +132,7 @@ export function DiscoverView({ checkIns }: { checkIns: CheckIn[] }) {
               key={card.key}
               onClick={() => setSheet(card.key)}
               style={{
-                backgroundColor: 'var(--surface)', borderRadius: 16, padding: '16px 20px',
+                backgroundColor: 'var(--surface)', borderRadius: 12, padding: '16px 20px',
                 display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12,
                 border: 'none', cursor: 'pointer', textAlign: 'left', width: '100%',
               }}
@@ -152,7 +152,7 @@ export function DiscoverView({ checkIns }: { checkIns: CheckIn[] }) {
 
         {/* Community card */}
         <div style={{
-          backgroundColor: '#111111', borderRadius: 20, padding: '32px 24px',
+          backgroundColor: '#1C1C1D', borderRadius: 12, padding: '32px 24px',
           textAlign: 'center', overflow: 'hidden', position: 'relative',
         }}>
           <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 20, filter: 'blur(2px)', opacity: 0.5 }}>
@@ -160,7 +160,7 @@ export function DiscoverView({ checkIns }: { checkIns: CheckIn[] }) {
               <div key={i} style={{
                 width: 40, height: 40, borderRadius: '50%',
                 backgroundColor: ['#DDDCD7', '#C8C7C2', '#E5E4DE', '#B8B7B2', '#D0CFC9'][i],
-                border: '2px solid #111111',
+                border: '2px solid #1C1C1D',
                 marginLeft: i > 0 ? -10 : 0,
               }} />
             ))}
@@ -169,13 +169,13 @@ export function DiscoverView({ checkIns }: { checkIns: CheckIn[] }) {
           <p style={{ ...S.serif, fontSize: 22, color: '#FFFFFF', margin: '0 0 8px', letterSpacing: '-0.01em' }}>
             A curated circle<br />of travellers
           </p>
-          <p style={{ ...S.sans, fontSize: 13, color: '#999999', margin: '0 0 24px' }}>
+          <p style={{ ...S.sans, fontSize: 13, color: '#A6A29A', margin: '0 0 24px' }}>
             Members only. Apply to join.
           </p>
           <Link href="/community">
             <button style={{
-              ...S.sans, backgroundColor: '#FFFFFF', color: '#111111',
-              border: 'none', borderRadius: 999, padding: '14px 32px',
+              ...S.sans, backgroundColor: '#F5F3EE', color: '#1C1C1D',
+              border: 'none', borderRadius: 8, padding: '14px 32px',
               fontSize: 15, fontWeight: 600, cursor: 'pointer', width: '100%',
             }}>
               Join Community
@@ -199,7 +199,7 @@ export function DiscoverView({ checkIns }: { checkIns: CheckIn[] }) {
             onClick={e => e.stopPropagation()}
             style={{
               backgroundColor: 'var(--background)',
-              borderRadius: '24px 24px 0 0',
+              borderRadius: '16px 16px 0 0',
               width: '100%', maxWidth: 520,
               maxHeight: '85svh', overflowY: 'auto',
               padding: '24px 20px 32px',
@@ -226,7 +226,7 @@ export function DiscoverView({ checkIns }: { checkIns: CheckIn[] }) {
                 )}
                 {placesForYou.map((p) => (
                   <div key={`${p.city}`} className="wt-row" style={{
-                    backgroundColor: 'var(--surface)', borderRadius: 14, padding: '14px 18px',
+                    backgroundColor: 'var(--surface)', borderRadius: 12, padding: '14px 18px',
                     display: 'flex', alignItems: 'center', gap: 12,
                   }}>
                     <MapPin size={15} color="var(--text-tertiary)" style={{ flexShrink: 0 }} />
@@ -246,7 +246,7 @@ export function DiscoverView({ checkIns }: { checkIns: CheckIn[] }) {
               <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                 {TRIP_IDEAS.map((idea) => (
                   <div key={idea.title} className="wt-row" style={{
-                    backgroundColor: 'var(--surface)', borderRadius: 14, padding: '14px 18px',
+                    backgroundColor: 'var(--surface)', borderRadius: 12, padding: '14px 18px',
                     display: 'flex', alignItems: 'flex-start', gap: 12,
                   }}>
                     {idea.icon === 'users'
@@ -275,7 +275,7 @@ export function DiscoverView({ checkIns }: { checkIns: CheckIn[] }) {
                     <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                       {matches.exact.map((m) => (
                         <div key={m.text} style={{
-                          backgroundColor: 'var(--surface)', borderRadius: 14, padding: '14px 18px',
+                          backgroundColor: 'var(--surface)', borderRadius: 12, padding: '14px 18px',
                           display: 'flex', alignItems: 'flex-start', gap: 12,
                         }}>
                           <Users size={15} color="#3D7A57" style={{ flexShrink: 0, marginTop: 2 }} />
@@ -295,7 +295,7 @@ export function DiscoverView({ checkIns }: { checkIns: CheckIn[] }) {
                     <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                       {matches.suggestions.map((m) => (
                         <div key={m.text} style={{
-                          backgroundColor: 'var(--surface)', borderRadius: 14, padding: '14px 18px',
+                          backgroundColor: 'var(--surface)', borderRadius: 12, padding: '14px 18px',
                         }}>
                           <div style={{ display: 'flex', alignItems: 'flex-start', gap: 12, marginBottom: 8 }}>
                             {m.action.includes('train') || m.action.includes('day trip')
@@ -326,7 +326,7 @@ export function DiscoverView({ checkIns }: { checkIns: CheckIn[] }) {
 
                 {/* Network teaser */}
                 <div style={{
-                  backgroundColor: 'var(--pill)', borderRadius: 14, padding: '14px 18px',
+                  backgroundColor: 'var(--pill)', borderRadius: 12, padding: '14px 18px',
                   display: 'flex', alignItems: 'center', gap: 12,
                 }}>
                   <Users size={15} color="var(--text-tertiary)" style={{ flexShrink: 0 }} />

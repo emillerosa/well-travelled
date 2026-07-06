@@ -3,7 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { X, Copy, Check, Download, SlidersHorizontal } from 'lucide-react'
 
 const sans  = 'var(--font-inter), system-ui, sans-serif'
-const serif = 'var(--font-playfair), Georgia, serif'
+const serif = 'var(--font-caslon), Georgia, serif'
 
 export type StickerData = {
   title: string        // e.g. "well travelled" or "Kyoto"
@@ -20,8 +20,8 @@ type StickerStyle = {
 }
 
 const STYLES: StickerStyle[] = [
-  { name: 'Obsidian', bg: '#141414', text: '#F4F4F3', muted: '#8A8A8A' },
-  { name: 'Paper',    bg: '#F4F4F3', text: '#111111', muted: '#767676' },
+  { name: 'Obsidian', bg: '#141414', text: '#F5F3EE', muted: '#8A8A8A' },
+  { name: 'Paper',    bg: '#FBFAF3', text: '#1C1C1D', muted: '#6F6B63' },
   { name: 'Glass',    bg: 'rgba(20,20,20,0.55)', text: '#FFFFFF', muted: '#C9C9C9', transparentBg: true },
 ]
 
@@ -59,7 +59,7 @@ function drawSticker(canvas: HTMLCanvasElement, data: StickerData, style: Sticke
 
   // Title — serif
   ctx.fillStyle = style.text
-  ctx.font = `400 110px "Playfair Display", Georgia, serif`
+  ctx.font = `400 110px "Libre Caslon Text", Georgia, serif`
   ctx.fillText(data.title, W / 2, 280)
 
   // Lines
@@ -91,7 +91,7 @@ export function StickerModal({ data, onClose }: Props) {
 
   useEffect(() => {
     render()
-    // Re-render once fonts are ready so Playfair applies on the canvas
+    // Re-render once fonts are ready so Libre Caslon applies on the canvas
     document.fonts?.ready.then(render)
   }, [render])
 
@@ -134,7 +134,7 @@ export function StickerModal({ data, onClose }: Props) {
         onClick={e => e.stopPropagation()}
         style={{
           backgroundColor: '#1A1A1A',
-          borderRadius: 24, width: '100%', maxWidth: 420,
+          borderRadius: 16, width: '100%', maxWidth: 420,
           padding: '20px 20px 24px',
           boxShadow: '0 12px 48px rgba(0,0,0,0.35)',
           animation: 'wt-fade-in 200ms ease both',
@@ -152,7 +152,7 @@ export function StickerModal({ data, onClose }: Props) {
 
         {/* Sticker preview — checkerboard behind Glass style */}
         <div style={{
-          borderRadius: 16, overflow: 'hidden', marginBottom: 16,
+          borderRadius: 12, overflow: 'hidden', marginBottom: 16,
           background: STYLES[styleIdx].transparentBg
             ? 'repeating-conic-gradient(#2A2A2A 0% 25%, #222 0% 50%) 0 0 / 24px 24px'
             : 'transparent',
@@ -175,9 +175,9 @@ export function StickerModal({ data, onClose }: Props) {
                   fontFamily: sans, flex: 1, fontSize: 12,
                   fontWeight: styleIdx === i ? 600 : 400,
                   padding: '8px 0', borderRadius: 999, cursor: 'pointer',
-                  border: styleIdx === i ? '1px solid #F4F4F3' : '1px solid #333',
+                  border: styleIdx === i ? '1px solid #F5F3EE' : '1px solid #333',
                   backgroundColor: 'transparent',
-                  color: styleIdx === i ? '#F4F4F3' : '#8A8A8A',
+                  color: styleIdx === i ? '#F5F3EE' : '#8A8A8A',
                   transition: 'color 160ms ease, border-color 160ms ease',
                 }}
               >
@@ -193,8 +193,8 @@ export function StickerModal({ data, onClose }: Props) {
             onClick={copySticker}
             style={{
               fontFamily: sans, flex: 1, fontSize: 14, fontWeight: 600,
-              padding: '14px 0', borderRadius: 999, border: 'none', cursor: 'pointer',
-              backgroundColor: '#F4F4F3', color: '#111111',
+              padding: '14px 0', borderRadius: 8, border: 'none', cursor: 'pointer',
+              backgroundColor: '#F5F3EE', color: '#1C1C1D',
               display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
             }}
           >
@@ -205,8 +205,8 @@ export function StickerModal({ data, onClose }: Props) {
             onClick={downloadSticker}
             aria-label="Download sticker"
             style={{
-              width: 48, borderRadius: 999, border: '1px solid #333', cursor: 'pointer',
-              backgroundColor: 'transparent', color: '#F4F4F3',
+              width: 48, borderRadius: 8, border: '1px solid #333', cursor: 'pointer',
+              backgroundColor: 'transparent', color: '#F5F3EE',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
             }}
           >

@@ -7,13 +7,13 @@ type LookingFor = 'hotel' | 'flights' | 'both'
 
 const S: Record<string, React.CSSProperties> = {
   sans:  { fontFamily: 'var(--font-inter), system-ui, sans-serif' },
-  serif: { fontFamily: 'var(--font-playfair), Georgia, serif' },
+  serif: { fontFamily: 'var(--font-caslon), Georgia, serif' },
   label: { fontSize: 10, letterSpacing: '0.1em', textTransform: 'uppercase' as const, color: 'var(--text-tertiary)', fontFamily: 'var(--font-inter), system-ui, sans-serif' },
 }
 
 const inputStyle: React.CSSProperties = {
   backgroundColor: 'var(--surface)',
-  border: 'none', borderRadius: 12, width: '100%',
+  border: 'none', borderRadius: 8, width: '100%',
   padding: '14px 16px', fontSize: 15, color: 'var(--text-primary)',
   fontFamily: 'var(--font-inter), system-ui, sans-serif', outline: 'none',
 }
@@ -56,7 +56,7 @@ export default function BookTripPage() {
       style={{
         display: 'flex', alignItems: 'center', gap: 12, width: '100%',
         backgroundColor: checked ? 'var(--primary)' : 'var(--surface)',
-        borderRadius: 14, padding: '13px 16px', border: 'none', cursor: 'pointer', textAlign: 'left',
+        borderRadius: 12, padding: '13px 16px', border: 'none', cursor: 'pointer', textAlign: 'left',
         transition: 'background-color 160ms ease',
       }}
     >
@@ -118,7 +118,7 @@ export default function BookTripPage() {
           {/* Friend alignment suggestion */}
           {showFriendSuggestion && (
             <div style={{
-              backgroundColor: 'var(--pill)', borderRadius: 14, padding: '14px 16px',
+              backgroundColor: 'var(--pill)', borderRadius: 12, padding: '14px 16px',
               display: 'flex', alignItems: 'center', gap: 12,
               animation: 'wt-fade-in 200ms ease both',
             }}>
@@ -144,7 +144,7 @@ export default function BookTripPage() {
           {/* Looking for */}
           <div>
             <p style={{ ...S.label, marginBottom: 6 }}>Looking for</p>
-            <div style={{ display: 'flex', backgroundColor: 'var(--pill)', borderRadius: 999, padding: 3 }}>
+            <div style={{ display: 'flex', backgroundColor: 'var(--pill)', borderRadius: 8, padding: 3 }}>
               {([
                 { key: 'hotel',   label: 'Hotel',   icon: <Hotel size={13} /> },
                 { key: 'flights', label: 'Flights', icon: <Plane size={13} /> },
@@ -157,7 +157,7 @@ export default function BookTripPage() {
                     onClick={() => setLookingFor(key)}
                     style={{
                       ...S.sans, flex: 1, fontSize: 13, fontWeight: active ? 600 : 400,
-                      padding: '9px 0', borderRadius: 999, border: 'none', cursor: 'pointer',
+                      padding: '9px 0', borderRadius: 6, border: 'none', cursor: 'pointer',
                       backgroundColor: active ? 'var(--background)' : 'transparent',
                       color: active ? 'var(--text-primary)' : 'var(--text-secondary)',
                       boxShadow: active ? '0 1px 3px rgba(0,0,0,0.1)' : 'none',
@@ -190,7 +190,7 @@ export default function BookTripPage() {
           {searched && (
             <div style={{ marginTop: 8 }}>
               <p style={{ ...S.label, marginBottom: 10 }}>Best options · {destination}</p>
-              <div style={{ backgroundColor: 'var(--surface)', borderRadius: 16, overflow: 'hidden' }}>
+              <div style={{ backgroundColor: 'var(--surface)', borderRadius: 12, overflow: 'hidden' }}>
                 {RESULTS
                   .filter(r =>
                     lookingFor === 'both' ||

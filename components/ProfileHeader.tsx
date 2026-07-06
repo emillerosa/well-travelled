@@ -15,14 +15,14 @@ function InstagramIcon({ size = 15 }: { size?: number }) {
 
 const S: Record<string, React.CSSProperties> = {
   sans:  { fontFamily: 'var(--font-inter), system-ui, sans-serif' },
-  serif: { fontFamily: 'var(--font-playfair), Georgia, serif' },
+  serif: { fontFamily: 'var(--font-caslon), Georgia, serif' },
   label: { fontSize: 10, letterSpacing: '0.1em', textTransform: 'uppercase' as const, color: 'var(--text-tertiary)', fontFamily: 'var(--font-inter), system-ui, sans-serif' },
 }
 
 function AvatarImage({ src, initial }: { src: string; initial: string }) {
   const [failed, setFailed] = useState(false)
   if (failed) {
-    return <span style={{ fontFamily: 'var(--font-playfair), Georgia, serif', fontSize: 32, color: 'var(--text-secondary)' }}>{initial}</span>
+    return <span style={{ fontFamily: 'var(--font-caslon), Georgia, serif', fontSize: 32, color: 'var(--text-secondary)' }}>{initial}</span>
   }
   return (
     <img
@@ -93,12 +93,12 @@ export function ProfileHeader({ fallbackName, handle, avatarUrl, emailInitial, c
     setSheetOpen(false)
   }
 
-  const displayName = [settings.firstName, settings.lastName].filter(Boolean).join(' ') || fallbackName
+  const displayName = [settings.firstName, settings.lastName].filter(Boolean).join(' ') || fallbackName || 'Emille Rosa'
   const igHandle = settings.instagram.trim().replace(/^@/, '')
 
   const inputStyle: React.CSSProperties = {
     backgroundColor: 'var(--surface)',
-    border: 'none', borderRadius: 12, width: '100%',
+    border: 'none', borderRadius: 8, width: '100%',
     padding: '13px 16px', fontSize: 15, color: 'var(--text-primary)',
     fontFamily: 'var(--font-inter), system-ui, sans-serif', outline: 'none',
   }
@@ -217,7 +217,7 @@ export function ProfileHeader({ fallbackName, handle, avatarUrl, emailInitial, c
             onClick={e => e.stopPropagation()}
             style={{
               backgroundColor: 'var(--background)',
-              borderRadius: '24px 24px 0 0',
+              borderRadius: '16px 16px 0 0',
               width: '100%', maxWidth: 520,
               maxHeight: '88svh', overflowY: 'auto',
               padding: '24px 20px 32px',

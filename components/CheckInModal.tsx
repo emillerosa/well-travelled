@@ -7,7 +7,7 @@ import { searchPlaces, nearestPlace, type Place } from '@/lib/places'
 
 const S: Record<string, React.CSSProperties> = {
   sans:  { fontFamily: 'var(--font-inter), system-ui, sans-serif' },
-  serif: { fontFamily: 'var(--font-playfair), Georgia, serif' },
+  serif: { fontFamily: 'var(--font-caslon), Georgia, serif' },
   label: { fontSize: 10, letterSpacing: '0.1em', textTransform: 'uppercase' as const, color: 'var(--text-tertiary)', fontFamily: 'var(--font-inter), system-ui, sans-serif' },
 }
 
@@ -89,7 +89,7 @@ export function CheckInModal({ onClose }: Props) {
 
   const inputStyle: React.CSSProperties = {
     backgroundColor: 'var(--surface)',
-    border: 'none', borderRadius: 12, width: '100%',
+    border: 'none', borderRadius: 8, width: '100%',
     padding: '14px 16px', fontSize: 15, color: 'var(--text-primary)',
     fontFamily: 'var(--font-inter), system-ui, sans-serif', outline: 'none',
   }
@@ -108,7 +108,7 @@ export function CheckInModal({ onClose }: Props) {
         onClick={e => e.stopPropagation()}
         style={{
           backgroundColor: 'var(--background)',
-          borderRadius: '24px 24px 0 0',
+          borderRadius: '16px 16px 0 0',
           width: '100%', maxWidth: 520,
           maxHeight: '88svh', overflowY: 'auto',
           padding: '24px 20px 32px',
@@ -166,7 +166,7 @@ export function CheckInModal({ onClose }: Props) {
                   onClick={useGps}
                   aria-label="Use my location"
                   style={{
-                    width: 47, flexShrink: 0, borderRadius: 12, border: 'none', cursor: 'pointer',
+                    width: 47, flexShrink: 0, borderRadius: 8, border: 'none', cursor: 'pointer',
                     backgroundColor: 'var(--primary)', color: 'var(--primary-text)',
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
                     opacity: locating ? 0.5 : 1,
@@ -181,7 +181,7 @@ export function CheckInModal({ onClose }: Props) {
                 <div style={{
                   position: 'absolute', top: '100%', left: 0, right: 55, zIndex: 10,
                   marginTop: 6, backgroundColor: 'var(--background)',
-                  borderRadius: 14, border: '1px solid var(--border)',
+                  borderRadius: 12, border: '1px solid var(--border)',
                   boxShadow: '0 8px 24px rgba(0,0,0,0.12)', overflow: 'hidden',
                 }}>
                   {results.map(p => (
@@ -234,7 +234,7 @@ export function CheckInModal({ onClose }: Props) {
             </div>
 
             {/* ── Audience: public / close friends ── */}
-            <div style={{ display: 'flex', backgroundColor: 'var(--pill)', borderRadius: 999, padding: 3 }}>
+            <div style={{ display: 'flex', backgroundColor: 'var(--pill)', borderRadius: 8, padding: 3 }}>
               {([
                 { key: 'public', label: 'Public',        icon: <Globe size={12} /> },
                 { key: 'close',  label: 'Close friends', icon: <Users size={12} /> },
@@ -247,7 +247,7 @@ export function CheckInModal({ onClose }: Props) {
                     onClick={() => setAudience(key)}
                     style={{
                       ...S.sans, flex: 1, fontSize: 12, fontWeight: active ? 600 : 400,
-                      padding: '8px 0', borderRadius: 999, border: 'none', cursor: 'pointer',
+                      padding: '8px 0', borderRadius: 6, border: 'none', cursor: 'pointer',
                       backgroundColor: active ? 'var(--background)' : 'transparent',
                       color: active ? 'var(--text-primary)' : 'var(--text-secondary)',
                       boxShadow: active ? '0 1px 3px rgba(0,0,0,0.1)' : 'none',

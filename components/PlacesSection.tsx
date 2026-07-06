@@ -3,7 +3,7 @@ import { useMemo, useState } from 'react'
 import { MapPin } from 'lucide-react'
 
 const sans  = 'var(--font-inter), system-ui, sans-serif'
-const serif = 'var(--font-playfair), Georgia, serif'
+const serif = 'var(--font-caslon), Georgia, serif'
 const label: React.CSSProperties = {
   fontFamily: sans, fontSize: 10, letterSpacing: '0.1em',
   textTransform: 'uppercase', color: 'var(--text-tertiary)',
@@ -43,7 +43,7 @@ export function PlacesSection({ checkIns }: { checkIns: CheckIn[] }) {
       {/* Header + toggle */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
         <p style={{ ...label, margin: 0 }}>My Places</p>
-        <div style={{ display: 'flex', backgroundColor: 'var(--pill)', borderRadius: 999, padding: 2 }}>
+        <div style={{ display: 'flex', backgroundColor: 'var(--pill)', borderRadius: 8, padding: 2 }}>
           {(['feed', 'map'] as View[]).map(v => {
             const active = view === v
             return (
@@ -52,7 +52,7 @@ export function PlacesSection({ checkIns }: { checkIns: CheckIn[] }) {
                 onClick={() => setView(v)}
                 style={{
                   fontFamily: sans, fontSize: 12, fontWeight: active ? 600 : 400,
-                  padding: '4px 12px', borderRadius: 999, border: 'none', cursor: 'pointer',
+                  padding: '4px 12px', borderRadius: 6, border: 'none', cursor: 'pointer',
                   backgroundColor: active ? 'var(--background)' : 'transparent',
                   color: active ? 'var(--text-primary)' : 'var(--text-secondary)',
                   boxShadow: active ? '0 1px 3px rgba(0,0,0,0.1)' : 'none',
@@ -75,7 +75,7 @@ export function PlacesSection({ checkIns }: { checkIns: CheckIn[] }) {
             onChange={e => setCountry(e.target.value)}
             style={{
               fontFamily: sans, fontSize: 14, fontWeight: 500,
-              width: '100%', padding: '12px 16px', borderRadius: 12,
+              width: '100%', padding: '12px 16px', borderRadius: 8,
               border: 'none', outline: 'none', cursor: 'pointer',
               backgroundColor: 'var(--surface)', color: 'var(--text-primary)',
               appearance: 'none', WebkitAppearance: 'none',
@@ -120,7 +120,7 @@ export function PlacesSection({ checkIns }: { checkIns: CheckIn[] }) {
           </p>
         </div>
       ) : (
-        <div style={{ backgroundColor: 'var(--surface)', borderRadius: 16, overflow: 'hidden' }}>
+        <div style={{ backgroundColor: 'var(--surface)', borderRadius: 12, overflow: 'hidden' }}>
           {rows.map((c, i) => (
             <div
               key={c.id}

@@ -9,9 +9,9 @@ type Props = {
 
 export function WorldMap({
   visitedCountries,
-  visitedColor   = '#111111',
-  unvisitedColor = '#DDDCD7',
-  bgColor        = '#EFEFEE',
+  visitedColor   = '#1C1C1D',
+  unvisitedColor = '#E5E1D5',
+  bgColor        = '#F3F1EA',
 }: Props) {
   const countryPaths = getCountryPaths()
 

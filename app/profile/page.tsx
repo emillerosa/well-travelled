@@ -20,7 +20,7 @@ function formatMonthYear(date: string) {
 
 const S: Record<string, React.CSSProperties> = {
   center: { maxWidth: 480, margin: '0 auto', padding: '0 20px' },
-  serif:  { fontFamily: 'var(--font-playfair), Georgia, serif' },
+  serif:  { fontFamily: 'var(--font-caslon), Georgia, serif' },
   sans:   { fontFamily: 'var(--font-inter), system-ui, sans-serif' },
   label:  { fontSize: 10, letterSpacing: '0.1em', textTransform: 'uppercase' as const, color: 'var(--text-tertiary)', fontFamily: 'var(--font-inter), system-ui, sans-serif' },
 }
@@ -91,7 +91,7 @@ export default async function ProfilePage() {
           ].map((trip) => (
             <div key={trip.city} style={{
               backgroundColor: 'var(--surface)',
-              borderRadius: 16,
+              borderRadius: 12,
               padding: '16px 20px',
               display: 'flex',
               justifyContent: 'space-between',

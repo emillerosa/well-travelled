@@ -59,7 +59,7 @@ export function TravelCard({ checkIns, handle, fullName, mapSlot }: Props) {
 
   return (
     <>
-      <div style={{ backgroundColor: 'var(--surface)', borderRadius: 20, overflow: 'hidden' }}>
+      <div style={{ backgroundColor: 'var(--surface)', borderRadius: 12, overflow: 'hidden' }}>
 
         {/* Meta row + period switcher */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '14px 20px 12px' }}>
@@ -67,7 +67,7 @@ export function TravelCard({ checkIns, handle, fullName, mapSlot }: Props) {
             <p style={{ fontFamily: sans, fontSize: 13, fontWeight: 500, color: 'var(--text-primary)', margin: 0 }}>{handle}</p>
             {fullName && <p style={{ fontFamily: sans, fontSize: 11, color: 'var(--text-tertiary)', margin: 0 }}>{fullName}</p>}
           </div>
-          <div style={{ display: 'flex', backgroundColor: 'var(--pill)', borderRadius: 999, padding: 2 }}>
+          <div style={{ display: 'flex', backgroundColor: 'var(--pill)', borderRadius: 8, padding: 2 }}>
             {([
               { key: 'all',   label: 'All'   },
               { key: 'month', label: 'Month' },
@@ -80,7 +80,7 @@ export function TravelCard({ checkIns, handle, fullName, mapSlot }: Props) {
                   onClick={() => setPeriod(key)}
                   style={{
                     fontFamily: sans, fontSize: 11, fontWeight: active ? 600 : 400,
-                    padding: '4px 11px', borderRadius: 999, border: 'none', cursor: 'pointer',
+                    padding: '4px 11px', borderRadius: 6, border: 'none', cursor: 'pointer',
                     backgroundColor: active ? 'var(--background)' : 'transparent',
                     color: active ? 'var(--text-primary)' : 'var(--text-secondary)',
                     boxShadow: active ? '0 1px 3px rgba(0,0,0,0.1)' : 'none',
