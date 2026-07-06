@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { Inter, Libre_Caslon_Text } from 'next/font/google'
 import './globals.css'
-import { fonts, colors } from '@/styles/tokens'
+import { Nav } from '@/components/Nav'
 
 const inter = Inter({
   subsets: ['latin'],
@@ -22,16 +22,9 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${inter.variable} ${caslon.variable}`}>
-      <body
-        style={{
-          fontFamily: fonts.ui,
-          color: colors.primary,
-          backgroundColor: '#ffffff',
-          minHeight: '100vh',
-          margin: 0,
-        }}
-      >
+      <body>
         {children}
+        <Nav />
       </body>
     </html>
   )
