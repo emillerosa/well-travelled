@@ -12,12 +12,16 @@ async function createCheckIn(formData: FormData) {
 
   if (!user) redirect('/login')
 
-  await supabase.from('checkins').insert({
-    city,
-    country,
-    user_id: user.id,
-  })
+  const { error } = await supabase.from('checkins').insert({
+  city,
+  country,
+  user_id: user.id,
+})
 
+if (error) {
+  console.error('Check-in insert error:', error)
+  throw new Error(error.message)
+}
   redirect('/profile')
 }
 

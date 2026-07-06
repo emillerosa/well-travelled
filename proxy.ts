@@ -1,7 +1,7 @@
 import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
 
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const response = NextResponse.next()
 
   const supabase = createServerClient(
@@ -21,10 +21,12 @@ export async function middleware(request: NextRequest) {
     },
   )
 
+  // getUser() also refreshes the session token if it's close to expiry,
+  // keeping the user logged in without re-authentication.
   const { data: { user } } = await supabase.auth.getUser()
 
   const { pathname } = request.nextUrl
-  const protectedPaths = ['/profile', '/checkin', '/places']
+  const protectedPaths = ['/profile', '/checkin', '/places', '/world', '/trips', '/discover']
 
   if (!user && protectedPaths.some((p) => pathname.startsWith(p))) {
     return NextResponse.redirect(new URL('/login', request.url))
@@ -34,5 +36,8 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/profile/:path*', '/checkin/:path*', '/places/:path*'],
+  matcher: [
+    '/profile/:path*', '/checkin/:path*', '/places/:path*',
+    '/world/:path*', '/trips/:path*', '/discover/:path*',
+  ],
 }

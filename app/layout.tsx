@@ -1,18 +1,17 @@
 import type { Metadata } from 'next'
-import { Inter, Libre_Caslon_Text } from 'next/font/google'
+import { Inter, Playfair_Display } from 'next/font/google'
 import './globals.css'
 import { Nav } from '@/components/Nav'
-import { fonts, colors } from '@/styles/tokens'
 
 const inter = Inter({
   subsets: ['latin'],
   variable: '--font-inter',
 })
 
-const caslon = Libre_Caslon_Text({
+const playfair = Playfair_Display({
   subsets: ['latin'],
-  weight: ['400'],
-  variable: '--font-caslon',
+  weight: ['400', '500', '700'],
+  variable: '--font-playfair',
 })
 
 export const metadata: Metadata = {
@@ -22,18 +21,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${inter.variable} ${caslon.variable}`}>
-      <body
-        style={{
-          fontFamily: fonts.ui,
-          color: colors.primary,
-          backgroundColor: colors.background,
-          minHeight: '100vh',
-          margin: 0,
-        }}
-      >
-        <Nav />
+    <html lang="en" className={`${inter.variable} ${playfair.variable}`}>
+      <body>
         {children}
+        <Nav />
       </body>
     </html>
   )

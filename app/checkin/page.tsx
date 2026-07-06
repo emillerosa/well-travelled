@@ -1,6 +1,6 @@
 import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
-import { fonts, colors, typography, space } from '@/styles/tokens'
+import { fonts, colors, typography, space, radius, shadows } from '@/styles/tokens'
 
 async function createCheckIn(formData: FormData) {
   'use server'
@@ -9,7 +9,6 @@ async function createCheckIn(formData: FormData) {
 
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
-
   if (!user) redirect('/login')
 
   await supabase.from('checkins').insert({ city, country, user_id: user.id })
@@ -36,26 +35,29 @@ export default async function CheckInPage({
           maxWidth: 480,
           margin: '0 auto',
           padding: `0 ${space.md}`,
-          color: colors.primary,
-          minHeight: '80vh',
+          color: colors.textPrimary,
+          minHeight: 'calc(100vh - 52px)',
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'center',
         }}
       >
         <p
+          className="wt-reveal"
           style={{
             fontFamily: fonts.ui,
             fontSize: typography.meta,
             textTransform: 'uppercase',
             letterSpacing: '0.1em',
-            opacity: 0.38,
+            color: colors.textTertiary,
             margin: `0 0 ${space.sm}`,
+            animationDelay: '0ms',
           }}
         >
-          Checked in
+          Added to your journey.
         </p>
         <h1
+          className="wt-reveal"
           style={{
             fontFamily: fonts.heading,
             fontSize: typography.hero,
@@ -63,30 +65,33 @@ export default async function CheckInPage({
             margin: `0 0 ${space.xs}`,
             lineHeight: 1.05,
             letterSpacing: '-0.01em',
+            color: colors.textPrimary,
+            animationDelay: '80ms',
           }}
         >
           {city}.
         </h1>
         <p
+          className="wt-reveal"
           style={{
             fontFamily: fonts.ui,
             fontSize: typography.body,
-            opacity: 0.42,
+            color: colors.textSecondary,
             margin: `0 0 ${space.lg}`,
             lineHeight: 1.5,
+            animationDelay: '160ms',
           }}
         >
           {country}
         </p>
         <a
           href="/profile"
+          className="wt-reveal wt-link"
           style={{
             fontFamily: fonts.ui,
             fontSize: typography.caption,
-            color: colors.primary,
-            textDecoration: 'none',
-            opacity: 0.5,
             letterSpacing: '0.02em',
+            animationDelay: '260ms',
           }}
         >
           View my travels →
@@ -97,11 +102,12 @@ export default async function CheckInPage({
 
   return (
     <main
+      className="wt-page"
       style={{
-        maxWidth: 480,
+        maxWidth: 520,
         margin: '0 auto',
-        padding: `${space.xl} ${space.md}`,
-        color: colors.primary,
+        padding: `${space.lg} ${space.md} ${space.xl}`,
+        color: colors.textPrimary,
       }}
     >
       <h1
@@ -109,8 +115,9 @@ export default async function CheckInPage({
           fontFamily: fonts.heading,
           fontSize: typography.h1,
           fontWeight: 400,
-          margin: `0 0 ${space.lg}`,
+          margin: `0 0 ${space.md}`,
           lineHeight: 1.1,
+          color: colors.textPrimary,
         }}
       >
         Where are you?
@@ -118,17 +125,26 @@ export default async function CheckInPage({
 
       <form
         action={createCheckIn}
-        style={{ display: 'flex', flexDirection: 'column', gap: space.md }}
+        style={{ display: 'flex', flexDirection: 'column', gap: space.sm }}
       >
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+        {/* City input */}
+        <div
+          className="wt-card"
+          style={{
+            padding: `${space['3']} ${space.md}`,
+            boxShadow: shadows.elevation1,
+          }}
+        >
           <label
             htmlFor="city"
             style={{
+              display: 'block',
               fontFamily: fonts.ui,
               fontSize: typography.meta,
               textTransform: 'uppercase',
               letterSpacing: '0.1em',
-              opacity: 0.42,
+              color: colors.textTertiary,
+              marginBottom: space['2'],
             }}
           >
             City
@@ -140,29 +156,35 @@ export default async function CheckInPage({
             required
             placeholder="Tokyo"
             autoComplete="off"
+            className="wt-input"
             style={{
               fontFamily: fonts.ui,
               fontSize: '22px',
-              color: colors.primary,
-              backgroundColor: 'transparent',
-              border: 'none',
-              borderBottom: `1px solid ${colors.gray}`,
-              borderRadius: 0,
-              padding: '10px 0',
+              color: colors.textPrimary,
+              padding: `${space['3']} ${space.md}`,
               width: '100%',
             }}
           />
         </div>
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginTop: 8 }}>
+        {/* Country input */}
+        <div
+          className="wt-card"
+          style={{
+            padding: `${space['3']} ${space.md}`,
+            boxShadow: shadows.elevation1,
+          }}
+        >
           <label
             htmlFor="country"
             style={{
+              display: 'block',
               fontFamily: fonts.ui,
               fontSize: typography.meta,
               textTransform: 'uppercase',
               letterSpacing: '0.1em',
-              opacity: 0.42,
+              color: colors.textTertiary,
+              marginBottom: space['2'],
             }}
           >
             Country
@@ -174,15 +196,12 @@ export default async function CheckInPage({
             required
             placeholder="Japan"
             autoComplete="off"
+            className="wt-input"
             style={{
               fontFamily: fonts.ui,
               fontSize: '22px',
-              color: colors.primary,
-              backgroundColor: 'transparent',
-              border: 'none',
-              borderBottom: `1px solid ${colors.gray}`,
-              borderRadius: 0,
-              padding: '10px 0',
+              color: colors.textPrimary,
+              padding: `${space['3']} ${space.md}`,
               width: '100%',
             }}
           />
@@ -190,18 +209,20 @@ export default async function CheckInPage({
 
         <button
           type="submit"
+          className="wt-btn"
           style={{
             fontFamily: fonts.ui,
             fontSize: typography.caption,
+            fontWeight: 600,
             letterSpacing: '0.04em',
-            padding: '12px 24px',
+            padding: '14px 24px',
             backgroundColor: colors.primary,
-            color: '#ffffff',
+            color: colors.primaryText,
             border: 'none',
-            borderRadius: 4,
+            borderRadius: radius.button,
             cursor: 'pointer',
             alignSelf: 'flex-start',
-            marginTop: space.sm,
+            marginTop: space['2'],
           }}
         >
           Check in

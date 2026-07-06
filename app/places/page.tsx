@@ -3,11 +3,12 @@ import { fonts, colors, typography, space } from '@/styles/tokens'
 export default function PlacesPage() {
   return (
     <main
+      className="wt-page"
       style={{
-        maxWidth: 480,
+        maxWidth: 520,
         margin: '0 auto',
-        padding: `${space.xl} ${space.md}`,
-        color: colors.primary,
+        padding: `${space.lg} ${space.md} ${space.xl}`,
+        color: colors.textPrimary,
       }}
     >
       <h1
@@ -17,6 +18,7 @@ export default function PlacesPage() {
           fontWeight: 400,
           margin: `0 0 ${space.md}`,
           lineHeight: 1.1,
+          color: colors.textPrimary,
         }}
       >
         Places
@@ -25,12 +27,23 @@ export default function PlacesPage() {
         style={{
           fontFamily: fonts.ui,
           fontSize: typography.body,
-          opacity: 0.38,
+          color: colors.textSecondary,
+          lineHeight: 1.6,
+          margin: `0 0 ${space['2']}`,
+        }}
+      >
+        Every place you visit becomes a chapter.
+      </p>
+      <p
+        style={{
+          fontFamily: fonts.ui,
+          fontSize: typography.caption,
+          color: colors.textTertiary,
           lineHeight: 1.6,
           margin: 0,
         }}
       >
-        Your travels will appear here.
+        Start your journey on the check-in page.
       </p>
     </main>
   )
