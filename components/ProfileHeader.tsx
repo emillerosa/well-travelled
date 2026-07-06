@@ -191,7 +191,7 @@ export function ProfileHeader({ fallbackName, handle, avatarUrl, emailInitial, c
             className="wt-btn-primary"
             style={{ ...S.sans, fontSize: 13, fontWeight: 600, padding: '10px 20px', borderRadius: 999 }}
           >
-            Join Community
+            Join network
           </button>
         </Link>
         <button

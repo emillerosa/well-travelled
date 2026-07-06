@@ -118,11 +118,8 @@ export function DiscoverView({ checkIns }: { checkIns: CheckIn[] }) {
         {/* Hero */}
         <div style={{ marginBottom: 36 }}>
           <h1 style={{ ...S.serif, fontSize: 38, fontWeight: 400, color: 'var(--text-primary)', margin: '0 0 10px', lineHeight: 1.15, letterSpacing: '-0.02em' }}>
-            well travelled<br />certified
+            go further
           </h1>
-          <p style={{ ...S.sans, fontSize: 14, color: 'var(--text-secondary)', margin: 0, lineHeight: 1.6 }}>
-            A curated take on where to go, what to do, who to know.
-          </p>
         </div>
 
         {/* Cards */}
@@ -178,7 +175,7 @@ export function DiscoverView({ checkIns }: { checkIns: CheckIn[] }) {
               border: 'none', borderRadius: 8, padding: '14px 32px',
               fontSize: 15, fontWeight: 600, cursor: 'pointer', width: '100%',
             }}>
-              Join Community
+              Join network
             </button>
           </Link>
         </div>

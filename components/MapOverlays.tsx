@@ -535,7 +535,7 @@ export function MapOverlays({ visitedCountries, myLocation, avatarUrl, emailInit
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
               <Link href="/community">
                 <button className="wt-btn-primary" style={{ fontFamily: sans, width: '100%', fontSize: 14, fontWeight: 600, padding: '14px 24px', borderRadius: 999 }}>
-                  Join community
+                  Join network
                 </button>
               </Link>
               <Link href="/community?step=code">
