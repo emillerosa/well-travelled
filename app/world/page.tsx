@@ -2,7 +2,7 @@ import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 import { getVisitedCountries } from '@/lib/countryUtils'
 import { getCountryPaths, MAP_WIDTH, MAP_HEIGHT } from '@/lib/worldMapPaths'
-import { CITIES } from '@/lib/cities'
+import { PLACES } from '@/lib/places'
 import { MapOverlays } from '@/components/MapOverlays'
 
 export default async function WorldPage() {
@@ -12,26 +12,29 @@ export default async function WorldPage() {
 
   const { data: checkIns } = await supabase
     .from('checkins')
-    .select('city, country')
+    .select('city, country, created_at')
+    .order('created_at', { ascending: false })
 
   const list = checkIns ?? []
   const visitedCountries = getVisitedCountries(list)
-  const checkInCities = new Set(list.map(c => c.city.toLowerCase()))
-
   const countryPaths = getCountryPaths()
 
-  const markers = CITIES
-    .filter(c => checkInCities.has(c.name.toLowerCase()))
-    .map(c => ({
-      name: c.name,
-      cx: (c.lng + 180) / 360 * MAP_WIDTH,
-      cy: (90 - c.lat) / 180 * MAP_HEIGHT,
-    }))
+  // My pin: latest check-in city, resolved to coordinates
+  const lastCity = list[0]?.city ?? null
+  const lastPlace = lastCity
+    ? PLACES.find(p => p.city.toLowerCase() === lastCity.toLowerCase()) ?? null
+    : null
+  const myLocation = lastPlace
+    ? { lat: lastPlace.lat, lng: lastPlace.lng, city: lastPlace.city }
+    : null
+
+  const avatarUrl: string = user.user_metadata?.avatar_url ?? user.user_metadata?.picture ?? ''
+  const emailInitial = (user.email ?? 'W')[0].toUpperCase()
 
   return (
     <div style={{ position: 'relative', width: '100%', height: 'calc(100svh - 64px)', backgroundColor: 'var(--background)', overflow: 'hidden' }}>
 
-      {/* Full-screen SVG map */}
+      {/* Base map — countries only; pins live in the client overlay */}
       <svg
         viewBox={`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`}
         xmlns="http://www.w3.org/2000/svg"
@@ -48,23 +51,6 @@ export default async function WorldPage() {
             strokeLinejoin="round"
           />
         ))}
-
-        {markers.map((m, i) => (
-          <g key={i}>
-            <circle cx={m.cx} cy={m.cy} r={10} fill="var(--pill)" stroke="var(--background)" strokeWidth={1.5} />
-            <text
-              x={m.cx} y={m.cy + 3.5}
-              textAnchor="middle"
-              fontSize={7}
-              fontWeight={700}
-              fill="var(--text-primary)"
-              fontFamily="system-ui, sans-serif"
-              letterSpacing="0.04em"
-            >
-              {m.name.slice(0, 2).toUpperCase()}
-            </text>
-          </g>
-        ))}
       </svg>
 
       {/* Top-left branding */}
@@ -78,7 +64,7 @@ export default async function WorldPage() {
         well travelled
       </div>
 
-      <MapOverlays />
+      <MapOverlays myLocation={myLocation} avatarUrl={avatarUrl} emailInitial={emailInitial} />
     </div>
   )
 }

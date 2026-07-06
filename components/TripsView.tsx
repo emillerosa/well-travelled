@@ -35,6 +35,12 @@ const DEFAULT_TRIPS: Trip[] = [
     flight: { number: 'NH 842', route: 'LIS → KIX', departs: 'Jul 12 · 21:35', status: 'On time', gate: 'TBA', ref: 'A8X2KQ', baggage: '1 × 23kg checked · 1 cabin bag' },
     booking: { ref: 'WT-8K4M2', hotel: 'Machiya stay, Gion', nights: 10 },
   },
+  {
+    id: 'sintra-2026', city: 'Sintra', country: 'Portugal',
+    from: '2026-06-19', to: '2026-06-21',
+    flight: { number: '—', route: 'Road trip', departs: 'Jun 19', status: 'Scheduled', gate: '—', ref: '—', baggage: '—' },
+    booking: { ref: 'WT-2P7SN', hotel: 'Quinta, Serra de Sintra', nights: 2 },
+  },
 ]
 
 const S: Record<string, React.CSSProperties> = {
@@ -81,6 +87,7 @@ export function TripsView({ checkIns }: { checkIns: CheckIn[] }) {
   const [stickerOpen, setStickerOpen] = useState<'location' | 'countdown' | null>(null)
   const [addOpen, setAddOpen] = useState(false)
   const [widgetInfo, setWidgetInfo] = useState(false)
+  const [tab, setTab] = useState<'upcoming' | 'past'>('upcoming')
 
   useEffect(() => {
     setTrips([...DEFAULT_TRIPS, ...loadCustomTrips()])
@@ -126,10 +133,37 @@ export function TripsView({ checkIns }: { checkIns: CheckIn[] }) {
           Trips
         </h1>
 
-        {/* Upcoming trips */}
-        <p style={{ ...S.label, marginBottom: 12 }}>Upcoming Trips</p>
+        {/* Upcoming / Past switcher */}
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
+          <p style={{ ...S.label, margin: 0 }}>{tab === 'upcoming' ? 'Upcoming Trips' : 'Past Trips'}</p>
+          <div style={{ display: 'flex', backgroundColor: 'var(--pill)', borderRadius: 999, padding: 2 }}>
+            {(['upcoming', 'past'] as const).map(t => {
+              const active = tab === t
+              return (
+                <button
+                  key={t}
+                  onClick={() => setTab(t)}
+                  style={{
+                    ...S.sans, fontSize: 12, fontWeight: active ? 600 : 400,
+                    padding: '4px 12px', borderRadius: 999, border: 'none', cursor: 'pointer',
+                    backgroundColor: active ? 'var(--background)' : 'transparent',
+                    color: active ? 'var(--text-primary)' : 'var(--text-secondary)',
+                    boxShadow: active ? '0 1px 3px rgba(0,0,0,0.1)' : 'none',
+                    textTransform: 'capitalize',
+                    transition: 'background-color 160ms ease',
+                  }}
+                >
+                  {t}
+                </button>
+              )
+            })}
+          </div>
+        </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginBottom: 32 }}>
-          {trips.map(trip => (
+          {trips.filter(t => tab === 'upcoming'
+            ? new Date(t.to).getTime() >= Date.now()
+            : new Date(t.to).getTime() < Date.now()
+          ).map(trip => (
             <button
               key={trip.id}
               onClick={() => setOpenTrip(trip)}
@@ -148,10 +182,15 @@ export function TripsView({ checkIns }: { checkIns: CheckIn[] }) {
                 </p>
               </div>
               <span style={{ ...S.label, backgroundColor: 'var(--background)', padding: '4px 10px', borderRadius: 999, flexShrink: 0, marginTop: 2 }}>
-                {daysAwayLabel(trip.from)}
+                {tab === 'past' ? formatDate(trip.to) : daysAwayLabel(trip.from)}
               </span>
             </button>
           ))}
+          {tab === 'past' && trips.every(t => new Date(t.to).getTime() >= Date.now()) && (
+            <p style={{ ...S.sans, fontSize: 13, color: 'var(--text-tertiary)', textAlign: 'center', padding: '16px 0', margin: 0 }}>
+              No past trips yet.
+            </p>
+          )}
         </div>
 
         {/* Past check-ins */}

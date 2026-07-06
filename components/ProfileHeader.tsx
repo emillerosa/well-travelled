@@ -19,6 +19,21 @@ const S: Record<string, React.CSSProperties> = {
   label: { fontSize: 10, letterSpacing: '0.1em', textTransform: 'uppercase' as const, color: 'var(--text-tertiary)', fontFamily: 'var(--font-inter), system-ui, sans-serif' },
 }
 
+function AvatarImage({ src, initial }: { src: string; initial: string }) {
+  const [failed, setFailed] = useState(false)
+  if (failed) {
+    return <span style={{ fontFamily: 'var(--font-playfair), Georgia, serif', fontSize: 32, color: 'var(--text-secondary)' }}>{initial}</span>
+  }
+  return (
+    <img
+      src={src}
+      alt="Avatar"
+      onError={() => setFailed(true)}
+      style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+    />
+  )
+}
+
 export type ProfileSettings = {
   firstName: string
   lastName: string
@@ -112,10 +127,7 @@ export function ProfileHeader({ fallbackName, handle, avatarUrl, emailInitial, c
         marginBottom: 16, flexShrink: 0,
         boxShadow: '0 2px 12px rgba(0,0,0,0.08)',
       }}>
-        {avatarUrl
-          ? <img src={avatarUrl} alt="Avatar" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-          : <span style={{ ...S.serif, fontSize: 32, color: 'var(--text-secondary)' }}>{emailInitial}</span>
-        }
+        <AvatarImage src={avatarUrl || '/avatars/me.jpg'} initial={emailInitial} />
       </div>
 
       {/* Handle */}
